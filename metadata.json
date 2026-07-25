@@ -1,0 +1,6 @@
+{
+  "name": "AudioSeal: Steganographic Watermarker",
+  "description": "Hide and extract secret metadata, ownership keys, and digital signatures in audio files using steganography.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

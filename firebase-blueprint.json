@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Accounts",
+      "description": "User profiles and owner credentials store",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "admin", "user"] },
+        "createdAt": { "type": "string" },
+        "lastLoginAt": { "type": "string" },
+        "providerId": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    },
+    "loginLogs": {
+      "title": "Login Credentials & Activity Logs",
+      "description": "Stores user authentication and login session records for owner audit",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "loginAt": { "type": "string" },
+        "provider": { "type": "string" },
+        "userAgent": { "type": "string" }
+      },
+      "required": ["userId", "email", "loginAt"]
+    },
+    "watermarkRecords": {
+      "title": "Watermark History Records",
+      "description": "Saved audio watermark encoding and verification logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "fileName": { "type": "string" },
+        "secretPayload": { "type": "string" },
+        "securityLevel": { "type": "string" },
+        "snrDb": { "type": "number" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "fileName", "timestamp"]
+    },
+    "aiTranscriptions": {
+      "title": "Audio Transcriptions",
+      "description": "Voice notes and audio transcriptions powered by Gemini",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "audioName": { "type": "string" },
+        "transcript": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "transcript", "timestamp"]
+    }
+  }
+}

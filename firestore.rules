@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is logged in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user is the owner (kondratisuresh68@gmail.com)
+    function isOwner() {
+      return isSignedIn() && (
+        request.auth.token.email == 'kondratisuresh68@gmail.com' ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'owner'
+      );
+    }
+
+    // Helper function to check if user owns the document
+    function isOwnerOfDoc(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && (request.auth.uid == userId || isOwner());
+      allow delete: if isOwner();
+    }
+
+    // Login Activity Logs Collection
+    match /loginLogs/{logId} {
+      allow create: if isSignedIn();
+      allow read, delete: if isOwner();
+    }
+
+    // Watermark Records Collection
+    match /watermarkRecords/{recordId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isOwner());
+    }
+
+    // AI Transcriptions Collection
+    match /aiTranscriptions/{transcriptionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isOwner());
+    }
+  }
+}
